@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "kiroshadow": {
+      "command": "node",
+      "args": ["dist/server.js"],
+      "env": { "KIROSHADOW_KEEP": "20" },
+      "autoApprove": ["list_runs"]
+    }
+  }
+}

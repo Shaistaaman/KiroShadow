@@ -1,0 +1,56 @@
+{
+  "name": "kiroshadow",
+  "displayName": "KiroShadow",
+  "description": "Browse test screenshots and videos from agent form tests, and watch the headless browser live.",
+  "version": "0.1.0",
+  "publisher": "kiroshadow",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{ "id": "kiroshadow", "title": "KiroShadow", "icon": "media/ghost.svg" }]
+    },
+    "views": {
+      "kiroshadow": [
+        { "id": "kiroshadow.screenshots", "name": "Test Screenshots" },
+        { "id": "kiroshadow.videos", "name": "Test Videos" }
+      ]
+    },
+    "viewsWelcome": [
+      { "view": "kiroshadow.screenshots", "contents": "No test screenshots yet.\nAsk Kiro to test a form and they will appear here.\n[Open live view](command:kiroshadow.openLive)" },
+      { "view": "kiroshadow.videos", "contents": "No test videos yet." }
+    ],
+    "commands": [
+      { "command": "kiroshadow.refresh", "title": "Refresh", "category": "KiroShadow", "icon": "$(refresh)" },
+      { "command": "kiroshadow.openLive", "title": "Open Live View", "category": "KiroShadow", "icon": "$(play-circle)" },
+      { "command": "kiroshadow.openReport", "title": "Open Report", "category": "KiroShadow", "icon": "$(preview)" },
+      { "command": "kiroshadow.playVideo", "title": "Play Video", "category": "KiroShadow" },
+      { "command": "kiroshadow.reveal", "title": "Reveal Run Folder", "category": "KiroShadow" },
+      { "command": "kiroshadow.deleteRun", "title": "Delete Run", "category": "KiroShadow" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "kiroshadow.openLive", "when": "view == kiroshadow.screenshots", "group": "navigation@1" },
+        { "command": "kiroshadow.refresh", "when": "view == kiroshadow.screenshots || view == kiroshadow.videos", "group": "navigation@2" }
+      ],
+      "view/item/context": [
+        { "command": "kiroshadow.openReport", "when": "viewItem == run", "group": "inline" },
+        { "command": "kiroshadow.openReport", "when": "viewItem == run", "group": "1_run" },
+        { "command": "kiroshadow.reveal", "when": "viewItem == run", "group": "1_run" },
+        { "command": "kiroshadow.deleteRun", "when": "viewItem == run", "group": "9_danger" }
+      ]
+    },
+    "configuration": {
+      "title": "KiroShadow",
+      "properties": {
+        "kiroshadow.assetsPath": {
+          "type": "string",
+          "default": ".kiro/test-assets",
+          "description": "Folder (relative to the workspace) where test runs are saved."
+        }
+      }
+    }
+  }
+}

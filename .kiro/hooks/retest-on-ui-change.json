@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Re-haunt the UI after changes",
+      "description": "After a form, page or style file is saved, re-run KiroShadow so the user can see whether the change broke anything.",
+      "trigger": "PostFileSave",
+      "matcher": "(?i)(form|signup|login|checkout|page|app)\\.(tsx|jsx|vue|svelte|html)$|\\.(css|scss)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A UI file was just saved. If the dev server is running, use the kiroshadow MCP tools: run test_form if the file contains a form, and visual_check (name it after the page) to compare with the baseline. Summarize any new failures in plain language and point to the KiroShadow panel. If the dev server is not running, do nothing and do not start it."
+      },
+      "enabled": true
+    }
+  ]
+}
