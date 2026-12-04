@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Arcade Leaderboard</title>
+<style>body{font:16px system-ui;background:#10131c;color:#eee;max-width:520px;margin:40px auto}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #2a3350;text-align:left}
+input{padding:8px;margin-right:6px;background:#1b2132;color:#fff;border:1px solid #38426a;border-radius:6px}button{padding:8px 14px}</style></head>
+<body><h1>🏆 Arcade Leaderboard</h1>
+<form id="f"><input id="player" placeholder="Player"><input id="score" type="number" placeholder="Score"><button>Add score</button></form>
+<table><thead><tr><th>#</th><th>Player</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+let scores=[{p:"Mia",s:120},{p:"Leo",s:90},{p:"Zed",s:150}];
+function render(){
+  // BUG (planted): sorts as strings, so 9 ranks above 100
+  const sorted=[...scores].sort((a,b)=>String(b.s).localeCompare(String(a.s)));
+  rows.innerHTML=sorted.map((x,i)=>`<tr><td>${i+1}</td><td>${x.p}</td><td>${x.s}</td></tr>`).join("");
+}
+f.onsubmit=e=>{e.preventDefault();scores.push({p:player.value,s:Number(score.value)});render();f.reset()};
+render();
+</script></body></html>

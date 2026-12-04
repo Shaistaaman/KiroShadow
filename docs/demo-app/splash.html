@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Crypt Club home</title>
+<style>
+  body{margin:0;font:16px system-ui;background:#150f24;color:#eee}
+  #splash{position:fixed;inset:0;background:#6b3fd4;display:grid;place-items:center;font-size:32px;transition:opacity .4s}
+  header{padding:20px 28px;font-size:22px;font-weight:700}
+  main{padding:0 28px}
+  .wide{width:620px;background:#2a1f4a;padding:16px;border-radius:10px}
+  a.btn{display:inline-block;margin-top:14px;padding:10px 16px;background:#a678ff;color:#120c20;border-radius:8px;text-decoration:none;font-weight:700}
+</style></head>
+<body>
+<div id="splash">🎃 Summoning the crypt...</div>
+<header>Crypt Club</header>
+<main>
+  <h1>Welcome, brave soul</h1>
+  <div class="wide">This panel is wider than a phone screen, on purpose.</div>
+  <img src="/missing-logo.png" alt="logo" width="80" height="80">
+  <p><a class="btn" href="./">Join the club</a></p>
+</main>
+<script>setTimeout(()=>{const s=document.getElementById('splash');s.style.opacity=0;setTimeout(()=>s.remove(),400)},1300)</script>
+</body></html>

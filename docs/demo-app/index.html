@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crypt Club sign-up</title>
+<style>
+  body{font:16px system-ui;background:#150f24;color:#eee;display:grid;place-items:center;min-height:100vh;margin:0}
+  form{background:#1f1636;padding:28px;border-radius:14px;width:340px;display:grid;gap:12px;border:1px solid #3a2a63}
+  label{display:grid;gap:4px;font-size:14px;color:#c9b8f5}
+  input{padding:9px;border-radius:8px;border:1px solid #4b3a7a;background:#120c20;color:#fff}
+  button{padding:10px;border:0;border-radius:8px;background:#a678ff;color:#120c20;font-weight:700;cursor:pointer}
+  .error{color:#ff7b8c;font-size:13px}.ok{color:#58e0a0;font-weight:600}
+</style>
+</head>
+<body>
+<form id="f" novalidate>
+  <h2>🎃 Join the Crypt Club</h2>
+  <label>Full name <input name="name" id="name" required></label>
+  <label>Email <input name="email" id="email" type="email" required></label>
+  <label>Password <input name="password" id="password" type="password" required></label>
+  <label>Age <input name="age" id="age" type="number" min="13" max="120" required></label>
+  <div id="msg" role="status"></div>
+  <button type="submit">Sign up</button>
+</form>
+<script>
+  const msg = document.getElementById('msg');
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(e.target));
+    const errors = [];
+    if (!v.name.trim()) errors.push('Name is required');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) errors.push('Enter a valid email address');
+    if (v.password.length < 8) errors.push('Password must be at least 8 characters');
+    if (!(Number(v.age) >= 13)) errors.push('You must be at least 13');
+    if (errors.length) {
+      msg.innerHTML = errors.map((x) => `<div class="error">${x}</div>`).join('');
+      return;
+    }
+    // BUG (planted for the demo): the greeting helper chokes on non-ASCII names.
+    const initials = v.name.split(' ').map((p) => p[0].toUpperCase()).join('');
+    if (/[^\x00-\x7F]/.test(v.name)) throw new Error('Cannot read property of undefined (greet)');
+    msg.innerHTML = `<div class="ok">Welcome to the club, ${initials}! Account created.</div>`;
+  });
+</script>
+</body>
+</html>

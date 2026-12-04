@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KiroShadow: http://localhost:4173/</title>
+<style>
+:root{--bg:#0e0b16;--card:#17122a;--line:#2b2347;--fg:#ece7ff;--dim:#9a90c4;--pass:#46d38a;--fail:#ff5b6e;--warn:#ffb454;--info:#7cb7ff;--accent:#a678ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#2a1a55 0,var(--bg) 60%);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
+h1{margin:0;font-size:28px}h1 small{display:block;font-size:14px;color:var(--dim);font-weight:400;margin-top:4px}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.pill{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.pill.pass{color:var(--pass)}.pill.fail{color:var(--fail)}.pill.warn{color:var(--warn)}
+video{width:100%;max-height:560px;background:#000;border-radius:12px;border:1px solid var(--line)}
+.case{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--info);border-radius:12px;padding:18px 20px;margin:22px 0}
+.case.pass{border-left-color:var(--pass)}.case.fail{border-left-color:var(--fail)}.case.warn{border-left-color:var(--warn)}
+.case header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.case h2{margin:0;font-size:19px}
+.badge{font-weight:600}.meta{margin-left:auto;color:var(--dim);font-size:13px}
+.desc{color:var(--dim);margin:6px 0}.reasons{margin:8px 0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:12px system-ui;background:#231b3f;color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+button.chip{cursor:pointer}button.chip:hover{border-color:var(--accent)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+figure{margin:0;background:#0b0813;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure img{width:100%;display:block;cursor:zoom-in}figcaption{padding:6px 10px;color:var(--dim);font-size:12px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--dim)}table{border-collapse:collapse;margin:8px 0}td{padding:3px 12px 3px 0;vertical-align:top}
+code{color:#d6c7ff}.notes{font-size:13px;color:var(--dim);margin:10px 0 0;padding-left:20px}.evidence{font:12px ui-monospace,monospace;color:var(--dim)}
+#lightbox{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto;cursor:zoom-out}
+#lightbox img{max-width:100%;max-height:none}
+</style></head><body><main>
+<h1>👻 1 of 4 tests failed<small>http://localhost:4173/ · 2026-12-04 20:28 · 14.1s · Google Chrome (headless)</small></h1>
+<div class="summary">
+  <span class="pill pass">✅ 3 passed</span><span class="pill fail">💀 1 failed</span>
+  <span class="pill warn">👻 0 need a look</span>
+</div>
+<video id="v" src="video.webm" controls preload="metadata"></video><p class="desc">Click a step below to jump to that moment in the recording.</p>
+
+  <section class="case pass" id="case-0">
+    <header><span class="badge">✅ Passed</span><h2>valid</h2>
+      <span class="meta">expected <b>accepted</b> · observed <b>accepted</b></span></header>
+    <p class="desc">Realistic, correct data in every field</p>
+    <ul class="reasons"><li>Form accepted the input as expected</li></ul>
+    <div class="chips"><button class="chip" data-t="0" title="Jump to 0s in the video">Open page</button><button class="chip" data-t="0.3" title="Jump to 0.3s in the video">Fill Full name: Ada Lovelace</button><button class="chip" data-t="0.5" title="Jump to 0.5s in the video">Fill Email: ada.lovelace@example.com</button><button class="chip" data-t="0.9" title="Jump to 0.9s in the video">Fill Password: ••••••••</button><button class="chip" data-t="1.1" title="Jump to 1.1s in the video">Fill Age: 25</button><button class="chip" data-t="1.7" title="Jump to 1.7s in the video">All fields filled</button><button class="chip" data-t="1.8" title="Jump to 1.8s in the video">Submit</button><button class="chip" data-t="2.8" title="Jump to 2.8s in the video">Result</button></div>
+    <div class="shots">
+      <figure><img loading="lazy" src="01-valid-filled.png"><figcaption>Filled in</figcaption></figure>
+      <figure><img loading="lazy" src="01-valid-result.png"><figcaption>After submit</figcaption></figure>
+      
+    </div>
+    
+    <details><summary>Input and evidence</summary>
+      <table><tr><td>name</td><td><code>Ada Lovelace</code></td></tr><tr><td>email</td><td><code>ada.lovelace@example.com</code></td></tr><tr><td>password</td><td><code>••••••••</code></td></tr><tr><td>age</td><td><code>25</code></td></tr></table>
+      <ul class="evidence"><li>Page success text: Welcome to the club, AL! Account created.</li></ul>
+    </details>
+  </section>
+
+  <section class="case pass" id="case-1">
+    <header><span class="badge">✅ Passed</span><h2>invalid</h2>
+      <span class="meta">expected <b>rejected</b> · observed <b>rejected</b></span></header>
+    <p class="desc">Wrong formats and missing values</p>
+    <ul class="reasons"><li>Form rejected the input as expected: &quot;Name is required&quot;</li></ul>
+    <div class="chips"><button class="chip" data-t="2.8" title="Jump to 2.8s in the video">Open page</button><button class="chip" data-t="3.1" title="Jump to 3.1s in the video">Fill Full name: (blank)</button><button class="chip" data-t="3.4" title="Jump to 3.4s in the video">Fill Email: not-an-email</button><button class="chip" data-t="3.6" title="Jump to 3.6s in the video">Fill Password: ••••••••</button><button class="chip" data-t="3.9" title="Jump to 3.9s in the video">Fill Age: 12</button><button class="chip" data-t="4.5" title="Jump to 4.5s in the video">All fields filled</button><button class="chip" data-t="4.5" title="Jump to 4.5s in the video">Submit</button><button class="chip" data-t="5.5" title="Jump to 5.5s in the video">Result</button></div>
+    <div class="shots">
+      <figure><img loading="lazy" src="02-invalid-filled.png"><figcaption>Filled in</figcaption></figure>
+      <figure><img loading="lazy" src="02-invalid-result.png"><figcaption>After submit</figcaption></figure>
+      <figure><img loading="lazy" src="02-diff-vs-valid.png"><figcaption>Changed pixels vs first case (3.5%)</figcaption></figure>
+    </div>
+    
+    <details><summary>Input and evidence</summary>
+      <table><tr><td>name</td><td><code></code></td></tr><tr><td>email</td><td><code>not-an-email</code></td></tr><tr><td>password</td><td><code>••••••••</code></td></tr><tr><td>age</td><td><code>12</code></td></tr></table>
+      <ul class="evidence"><li>Browser validation: name: Please fill in this field.</li><li>Browser validation: email: Please include an '@' in the email address. 'not-an-email' is missing an '@'.</li><li>Browser validation: age: Value must be greater than or equal to 13.</li><li>Page error text: Name is required</li><li>Page error text: Enter a valid email address</li><li>Page error text: Password must be at least 8 characters</li><li>Page error text: You must be at least 13</li></ul>
+    </details>
+  </section>
+
+  <section class="case fail" id="case-2">
+    <header><span class="badge">💀 Failed</span><h2>edge</h2>
+      <span class="meta">expected <b>accepted</b> · observed <b>unclear</b></span></header>
+    <p class="desc">Unicode, emoji, very long text, boundary numbers</p>
+    <ul class="reasons"><li>Expected acceptance, but no confirmation or error appeared</li><li>Uncaught JavaScript error: Cannot read property of undefined (greet)</li></ul>
+    <div class="chips"><button class="chip" data-t="5.5" title="Jump to 5.5s in the video">Open page</button><button class="chip" data-t="5.8" title="Jump to 5.8s in the video">Fill Full name: Zoë 😀 O'Brien-日本 xxxxxxxxxxxxxxxxxxx...</button><button class="chip" data-t="6" title="Jump to 6s in the video">Fill Email: very.long+tag-test@sub.example.co.uk</button><button class="chip" data-t="6.3" title="Jump to 6.3s in the video">Fill Password: ••••••••</button><button class="chip" data-t="6.6" title="Jump to 6.6s in the video">Fill Age: 120</button><button class="chip" data-t="7.1" title="Jump to 7.1s in the video">All fields filled</button><button class="chip" data-t="7.2" title="Jump to 7.2s in the video">Submit</button><button class="chip" data-t="8.1" title="Jump to 8.1s in the video">Result</button></div>
+    <div class="shots">
+      <figure><img loading="lazy" src="03-edge-filled.png"><figcaption>Filled in</figcaption></figure>
+      <figure><img loading="lazy" src="03-edge-result.png"><figcaption>After submit</figcaption></figure>
+      <figure><img loading="lazy" src="03-diff-vs-valid.png"><figcaption>Changed pixels vs first case (2.4%)</figcaption></figure>
+    </div>
+    
+    <details><summary>Input and evidence</summary>
+      <table><tr><td>name</td><td><code>Zoë 😀 O'Brien-日本 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></td></tr><tr><td>email</td><td><code>very.long+tag-test@sub.example.co.uk</code></td></tr><tr><td>password</td><td><code>••••••••</code></td></tr><tr><td>age</td><td><code>120</code></td></tr></table>
+      <ul class="evidence"><li>Uncaught error: Cannot read property of undefined (greet)</li></ul>
+    </details>
+  </section>
+
+  <section class="case pass" id="case-3">
+    <header><span class="badge">✅ Passed</span><h2>xss</h2>
+      <span class="meta">expected <b>safe</b> · observed <b>accepted</b></span></header>
+    <p class="desc">Script-injection payload in every text field</p>
+    <ul class="reasons"><li>Payload was not executed or reflected as HTML</li></ul>
+    <div class="chips"><button class="chip" data-t="8.2" title="Jump to 8.2s in the video">Open page</button><button class="chip" data-t="8.4" title="Jump to 8.4s in the video">Fill Full name: &lt;img src=x onerror=&quot;window.__kiroshad...</button><button class="chip" data-t="8.7" title="Jump to 8.7s in the video">Fill Email: ada.lovelace@example.com</button><button class="chip" data-t="9" title="Jump to 9s in the video">Fill Password: ••••••••</button><button class="chip" data-t="9.2" title="Jump to 9.2s in the video">Fill Age: 25</button><button class="chip" data-t="9.8" title="Jump to 9.8s in the video">All fields filled</button><button class="chip" data-t="9.8" title="Jump to 9.8s in the video">Submit</button><button class="chip" data-t="10.8" title="Jump to 10.8s in the video">Result</button></div>
+    <div class="shots">
+      <figure><img loading="lazy" src="04-xss-filled.png"><figcaption>Filled in</figcaption></figure>
+      <figure><img loading="lazy" src="04-xss-result.png"><figcaption>After submit</figcaption></figure>
+      <figure><img loading="lazy" src="04-diff-vs-valid.png"><figcaption>Changed pixels vs first case (0.2%)</figcaption></figure>
+    </div>
+    
+    <details><summary>Input and evidence</summary>
+      <table><tr><td>name</td><td><code>&lt;img src=x onerror=&quot;window.__kiroshadow_xss=1&quot;&gt;</code></td></tr><tr><td>email</td><td><code>ada.lovelace@example.com</code></td></tr><tr><td>password</td><td><code>••••••••</code></td></tr><tr><td>age</td><td><code>25</code></td></tr></table>
+      <ul class="evidence"><li>Page success text: Welcome to the club,</li></ul>
+    </details>
+  </section>
+</main><div id="lightbox"><img></div>
+<script>
+const v=document.getElementById('v');
+document.querySelectorAll('button.chip').forEach(b=>b.onclick=()=>{if(!v)return;v.currentTime=Math.max(0,parseFloat(b.dataset.t)-0.3);v.play();v.scrollIntoView({behavior:'smooth',block:'center'})});
+const lb=document.getElementById('lightbox');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});
+lb.onclick=()=>lb.style.display='none';
+</script></body></html>

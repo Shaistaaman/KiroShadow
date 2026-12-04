@@ -38,7 +38,7 @@ export async function runVisualCheck(opts: {
       const baseFile = path.join(opts.baselineRoot, `${tag}.png`);
       const reasons: string[] = [];
       let verdict: Verdict = "pass";
-      c.notes = [`Viewport ${VIEWPORTS[vp].width}x${VIEWPORTS[vp].height}`, `Baseline: ${path.relative(process.cwd(), baseFile)}`];
+      c.notes = [`Viewport ${VIEWPORTS[vp].width}x${VIEWPORTS[vp].height}`, `Baseline: ${path.join(path.basename(path.dirname(opts.baselineRoot)), path.basename(opts.baselineRoot), `${tag}.png`)}`];
 
       // Basic aesthetic checks that need no baseline.
       const layout = await s.page.evaluate(() => ({

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KiroShadow: your invisible QA that records every test</title>
+<style>
+:root{--bg:#0e0b16;--card:#17122a;--line:#2b2347;--fg:#ece7ff;--dim:#9a90c4;--accent:#a678ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#2a1a55 0,var(--bg) 60%);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:40px;margin:0}h1 small{display:block;font-size:18px;color:var(--dim);font-weight:400;margin-top:8px}
+h2{margin-top:40px;font-size:22px}a{color:#c9b3ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}.card b{display:block;margin-bottom:4px}.card span{color:var(--dim);font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);margin-left:6px}
+.fail{color:#ff5b6e}.warn{color:#ffb454}.pass{color:#46d38a}
+code,pre{background:#0b0813;border:1px solid var(--line);border-radius:8px}code{padding:1px 6px}pre{padding:14px;overflow:auto;font-size:14px}
+</style></head><body><main>
+<h1>👻 KiroShadow<small>Your invisible QA that records every test. Don't trust the test summary. Watch the footage.</small></h1>
+<p>When a Kiro agent tests your app, KiroShadow runs the test in a headless browser and keeps a <b>video</b>, <b>step screenshots</b>, <b>before/after pixel diffs</b> and a <b>plain-language report</b>. A KiroShadow icon in Kiro's Activity Bar lists every run, and a live view streams the browser while it works.</p>
+<p>KiroShadow is an MCP server plus an IDE extension, so it runs locally inside Kiro. This page shows real recordings it produced, and a sample app with planted bugs you can try in your browser. <a href="https://github.com/Shaistaaman/KiroShadow">Source code and install steps on GitHub</a>.</p>
+
+<h2>1. Watch real test reports (recorded by KiroShadow)</h2>
+<p>Each report has the video. Click a step to jump to that moment, and click a screenshot to enlarge it.</p>
+<div class="grid">
+  <a class="card" href="samples/form/report.html"><b>Form test <span class="tag fail">1 failed</span></b><span>Valid, invalid, edge-case and script-injection data. The edge case finds a crash on names with emoji.</span></a>
+  <a class="card" href="samples/leaderboard/report.html"><b>Leaderboard feature test <span class="tag fail">failed</span></b><span>Adds a score and checks the highest is ranked first. Catches a text-sorting bug.</span></a>
+  <a class="card" href="samples/load/report.html"><b>Page load and splash screen <span class="tag warn">needs a look</span></b><span>Frames during loading, timings, splash detection and a missing image.</span></a>
+  <a class="card" href="samples/visual/report.html"><b>Before/after visual check <span class="tag warn">needs a look</span></b><span>Desktop and mobile against a baseline. Flags sideways scrolling on mobile.</span></a>
+</div>
+
+<h2>2. Try the sample app yourself</h2>
+<p>These are the pages KiroShadow tested. Each has a bug on purpose.</p>
+<div class="grid">
+  <a class="card" href="demo-app/index.html"><b>Sign-up form</b><span>Try a name with an emoji, like “Zoë 😀”. It crashes.</span></a>
+  <a class="card" href="demo-app/leaderboard.html"><b>Leaderboard</b><span>Add a player with score 9. It ranks above 150.</span></a>
+  <a class="card" href="demo-app/splash.html"><b>Splash page</b><span>Splash screen, a missing image, and a panel too wide for phones.</span></a>
+</div>
+
+<h2>3. Run it in Kiro (5 minutes)</h2>
+<pre>git clone https://github.com/Shaistaaman/KiroShadow.git
+cd KiroShadow
+npm install &amp;&amp; npm run build
+npm run demo-app      # sample app on http://localhost:4173</pre>
+<p>Open the folder in Kiro and ask: <code>Test the sign-up form at http://localhost:4173</code>. Full steps, including the extension install, are in the <a href="https://github.com/Shaistaaman/KiroShadow#readme">README</a>. No account or credentials are needed.</p>
+</main></body></html>
